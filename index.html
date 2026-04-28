@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HNGRS — vintage clothing store</title>
+  <meta name="description" content="HNGRS — vintage clothing store in New Albany. Curated thrift and vintage." />
+  <style>
+    :root {
+      --cream: #FFF8F1;       /* main (light cream) */
+      --pink: #F7C8E0;        /* secondary (light pink) */
+      --bg: var(--cream);
+      --card: #FFFFFF;        /* cards on cream */
+      --text: #1f1f1f;        /* dark text for contrast */
+      --muted: #5f6368;       /* muted gray */
+      --border: #E8E0D9;      /* soft border */
+      --accent: var(--pink);  /* use pink as accent */
+      --radius: 16px;
+      --shadow: 0 12px 28px rgba(0,0,0,.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans"; line-height:1.5; }
+    a { color: inherit; text-decoration: none; }
+    .container { width:min(1360px, 96vw); margin-inline:auto; }
+
+    /* Simple home layout */
+    main { min-height: 100dvh; display:grid; place-items:center; padding: 3.5rem 0; }
+    .card { width:100%; background: var(--card); border:1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(1rem, 4vw, 2rem); }
+    .stack { display:grid; gap: 1rem; }
+    .center { text-align:center; }
+    .logo-wrap { display:grid; place-items:center; }
+    .logo { width: 70px; height: 70px; object-fit: contain; }
+
+    h1 { margin: .3rem 0 0; font-size: clamp(2.7rem, 4.8vw, 3.4rem); letter-spacing: .9px; }
+    h1 .sub { display:block; color: var(--muted); font-weight: 500; font-size: .9em; margin-top:.2rem; }
+    .address { color: var(--muted); font-size: 1.05rem; }
+
+    .actions { display:flex; justify-content:center; gap:.8rem; flex-wrap:wrap; margin-top:.4rem; }
+    .btn { display:inline-block; padding:.9rem 1.05rem; border-radius:12px; border:1px solid var(--border); background: var(--accent); color:#3a2a2e; font-weight:700; }
+    .btn:hover { filter: brightness(1.03) saturate(1.05); }
+    .btn.secondary { background: transparent; color: var(--text); }
+    .btn.secondary:hover { border-color: var(--accent); color: #8d4561; }
+    /* Match donation button width to tagline length (approx via ch units) */
+    :root { --donate-ch: 22; }
+    .btn.donate { width: calc(var(--donate-ch) * 1ch); max-width: 100%; text-align: center; }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    footer { margin-top: 1.6rem; color: var(--muted); text-align:center; font-size:.9rem; }
+      /* Header (university-style: small logo in corner) */
+    header { background: #ffffff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+    .masthead { display:flex; align-items:center; gap:.8rem; padding:.6rem 0; }
+    .logo-link { display:inline-flex; align-items:center; }
+    /* Smaller corner logo */
+    .logo { width: 70px; height: 70px; object-fit: contain; }
+
+    /* Buttons on light theme */
+    .btn { display:inline-block; padding:.9rem 1.05rem; border-radius:12px; border:1px solid var(--border); background: var(--accent); color:#3a2a2e; font-weight:700; }
+    .btn:hover { filter: brightness(1.03) saturate(1.05); }
+    .btn.secondary { background: transparent; color: var(--text); }
+    .btn.secondary:hover { border-color: var(--accent); color: #8d4561; }
+
+      /* === NAV (university style) === */
+    .primary-nav { margin-left: auto; }
+    .nav-links { list-style: none; display:flex; gap: 1.1rem; margin:0; padding:0; }
+    .nav-links a { display:inline-block; padding:.55rem .7rem; border-radius:10px; color:#3a3a3a; border:1px solid transparent; font-weight:600; }
+    .nav-links a:hover { background: var(--accent); border-color: var(--accent); color:#3a2a2e; }
+
+    /* === HERO BAND === */
+    .hero { background:#ffffff; border-bottom:1px solid var(--border); padding: clamp(1.5rem, 4vw, 3rem) 0; }
+    .hero-wrap { display:grid; grid-template-columns: 1.15fr .85fr; gap: clamp(1rem, 4vw, 2rem); align-items:center; }
+    .hero h1 { margin: 0 0 .3rem; font-size: clamp(2.5rem, 4.6vw, 5.8rem); letter-spacing:.5px; }
+    .hero .sub { display:block; color:#6b6b6b; font-weight:500; font-size:.9em; margin-top:.2rem; }
+    .hero .address { color:#6b6b6b; font-size:1.05rem; margin:.4rem 0 .8rem; }
+    .photo-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:.6rem; }
+    .ph { height: 150px; border-radius:14px; border:1px solid var(--border); background:
+      repeating-linear-gradient(135deg, var(--accent) 0 6px, #ffe9f4 6px 12px, #ffffff 12px 18px); }
+    @media (max-width: 860px) { .hero-wrap { grid-template-columns: 1fr; } }
+
+    /* === QUICK LINKS === */
+    .quicklinks { padding: clamp(1.5rem, 4vw, 3rem) 0; }
+    .ql-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:.9rem; }
+    .card { background: var(--card); border:1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .ql { padding:1rem; text-decoration:none; color:inherit; display:block; transition: transform .12s ease; }
+    .ql:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .ql small { color:#6b6b6b; display:block; margin-top:.2rem; }
+    @media (max-width: 860px) { .ql-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .ql-grid { grid-template-columns: 1fr; } }
+
+    /* === ANNOUNCEMENTS === */
+    .announcements { padding: clamp(1.5rem, 4vw, 3rem) 0; border-top:1px solid var(--border); }
+    .ann-list { display:grid; gap:.8rem; }
+    .ann { padding:1rem; }
+    .muted { color:#6b6b6b; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding: 1.5rem 0 3rem; color:#6b6b6b; text-align:center; font-size:.95rem; }
+
+      /* === Desktop layout refinements (no overlap, tighter center) === */
+    .hero .container { width: min(1200px, 92vw); padding-left: var(--gutter); padding-right: var(--gutter); }
+    @media (min-width: 1100px) {
+      .hero-wrap { grid-template-columns: 1fr 1fr; gap: clamp(1.25rem, 3vw, 2.2rem); }
+      .hero-copy { padding-left: clamp(0.8rem, 2.2vw, 2rem); }
+      .hero-media { margin-right: 0; }
+      .ph { height: 180px; }
+    }
+      /* Global horizontal gutter for alignment */
+    :root { --gutter: clamp(24px, 3vw, 40px); }
+    .quicklinks .container, .announcements .container { padding-left: var(--gutter); padding-right: var(--gutter); }
+    @media (min-width: 1100px) { .hero-copy { padding-left: 0; } .hero-media { padding-right: 0; } }
+      /* Typography: streety • modern • clean */
+    :root { --heading-weight: 400; --nav-weight: 700; }
+    body, button, input, textarea { font-family: 'Urbanist', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans'; }
+    h1, h2, h3 { font-family: 'Bebas Neue', 'Urbanist', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans'; font-weight: var(--heading-weight); letter-spacing: .5px; }
+    .nav-links a { font-family: 'Urbanist', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans'; font-weight: var(--nav-weight); text-transform: uppercase; letter-spacing: .08em; }
+    .btn { font-family: 'Urbanist', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans'; font-weight: 700; }
+      /* ====== Section styles ====== */
+    section.section { padding: clamp(1.6rem, 4vw, 3rem) 0; border-top: 1px solid var(--border); background: #fff; }
+    .section .container { padding-left: var(--gutter); padding-right: var(--gutter); }
+    .section h2 { margin: 0 0 .6rem; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .section p.lead { margin: .2rem 0 1rem; color:#555; }
+
+    /* About blocks */
+    .about-grid { display:grid; grid-template-columns: 1.2fr .8fr; gap: clamp(1rem,3vw,2rem); }
+    .about-card { background: var(--card); border:1px solid var(--border); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); }
+    @media (max-width: 900px){ .about-grid { grid-template-columns: 1fr; } }
+
+    /* Sustainability chips */
+    .chips { display:flex; flex-wrap:wrap; gap:.6rem; }
+    .pill { display:inline-block; padding:.45rem .8rem; border:1px solid var(--border); border-radius:999px; color:#444; background:#fff; }
+
+    /* Lookbook */
+    .look-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:.8rem; }
+    .look { background:#fff; border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+    .look img { width:100%; height: 220px; object-fit: cover; display:block; }
+    .look figcaption { padding:.6rem .7rem; color:#555; font-size:.95rem; }
+    @media (max-width: 1200px){ .look-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 800px){ .look-grid { grid-template-columns: repeat(2, 1fr); } .look img{ height: 200px; } }
+
+    /* Events bar */
+    .event-bar { display:flex; align-items:center; justify-content:space-between; background:#fff; border:1px solid var(--border); border-radius:12px; padding:1rem; box-shadow: var(--shadow); }
+    .event-bar small { color:#666; }
+
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="container masthead">
+      <a class="logo-link" href="#home" aria-label="HNGRS home">
+        <img class="logo" src="hngrslogo.png" alt="HNGRS logo" />
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#sustainability">Sustainability</a></li>
+          <li><a href="#lookbook">Lookbook</a></li>
+          <li><a href="#events">Events / Pop-Ups</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+<main id="home">
+    <!-- HERO BAND -->
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div class="hero-copy">
+          <h1>
+            HNGRS
+            <span class="sub">Quality Vintage Store</span>
+          </h1>
+          <div class="address">Located in the Green Tree Mall</div>
+          </div>
+        <div class="hero-media" aria-hidden="true">
+          <div class="photo-grid">
+            <div class="ph"></div>
+            <div class="ph"></div>
+            <div class="ph"></div>
+            <div class="ph"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK LINKS ROW -->
+    <section class="quicklinks">
+      <div class="container">
+        <div class="ql-grid">
+          <a class="ql card" href="#about">
+            <strong>About Us</strong>
+            <small>Our story (page coming soon)</small>
+          </a>
+          <a class="ql card" href="#sustainability">
+            <strong>Sustainability</strong>
+            <small>Responsible sourcing, waste, donations</small>
+          </a>
+          <a class="ql card" href="#lookbook">
+            <strong>Lookbook</strong>
+            <small>Quality shirts, hoodies, sweaters, pants</small>
+          </a>
+          <a class="ql card" href="#events">
+            <strong>Events / Pop-Ups</strong>
+            <small>Nothing scheduled yet — stay tuned</small>
+          </a>
+          <a class="ql card" href="#donate">
+            <strong>Donation!</strong>
+            <small>Make a drop — link coming soon</small>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS (simple placeholder) -->
+    <section class="announcements">
+      <div class="container">
+        <h2 style="margin:0 0 .6rem; font-size: clamp(1.3rem, 2.3vw, 1.8rem);">Announcements</h2>
+        <div class="ann-list">
+          <div class="ann card">
+            <strong>No announcements yet.</strong>
+            <p class="muted" style="margin:.3rem 0 0;">Follow us for updates and pop-up dates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div class="about-card">
+          <h2>About Us</h2>
+          <p class="lead">HNGRS is a community-first vintage clothing store. We curate quality clothing — pieces you’ll actually wear — and keep everything affordable and fun.</p>
+          <p>We’re building a space that feels like your friend’s closet: rotating drops, good vibes, and styling help when you want it. </p>
+        </div>
+        <div class="about-card">
+          <h3 style="margin:0 0 .4rem;">What to expect</h3>
+          <ul style="margin:.2rem 0 0; padding-left:1.1rem; color:#555;">
+            <li>Fresh racks weekly with handpicked finds</li>
+            <li>Streetwear & vintage styles — no fast fashion</li>
+            <li>Size-inclusive drops when possible</li>
+            <li>Chill, no-pressure shopping</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sustainability -->
+    <section id="sustainability" class="section">
+      <div class="container">
+        <h2>Sustainability</h2>
+        <p class="lead">Secondhand first. We reduce waste by keeping great clothes in rotation — and take care of what we can’t sell.</p>
+        <div class="chips" role="list" aria-label="Sustainability commitments">
+          <span class="pill" role="listitem">Curated secondhand</span>
+          <span class="pill" role="listitem">Repair & care before replace</span>
+          <span class="pill" role="listitem">Local donations pipeline</span>
+          <span class="pill" role="listitem">Textile recycling for unsellables</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lookbook: top pieces only (no shoes) -->
+    <section id="lookbook" class="section">
+      <div class="container">
+        <h2>Lookbook</h2>
+        <p class="lead">Top picks only — quality shirts, hoodies, sweaters, and pants. No shoes here.</p>
+        <div class="look-grid" aria-label="Featured looks">
+          <figure class="look">
+            <img src="" alt="Vintage denim jacket with tee" />
+            <figcaption>Vintage denim + graphic tee</figcaption>
+          </figure>
+          <figure class="look">
+            <img src="" alt="Streetwear hoodie outfit" />
+            <figcaption>Oversized hoodie layers</figcaption>
+          </figure>
+          <figure class="look">
+            <img src="" alt="Retro track jacket and pants" />
+            <figcaption>Retro track jacket + cargos</figcaption>
+          </figure>
+          <figure class="look">
+            <img src="" alt="Workwear chore coat" />
+            <figcaption>Chore coat, workwear fit</figcaption>
+          </figure>
+          <figure class="look">
+            <img src="" alt="Vintage graphic sweater" />
+            <figcaption>Graphic sweater + denim</figcaption>
+          </figure>
+          <figure class="look">
+            <img src="" alt="Cargo pants and knit" />
+            <figcaption>Cargos + knit sweater</figcaption>
+          </figure>
+          <figure class="look">
+            <img src="" alt="Graphic tees rack" />
+            <figcaption>Graphic tees rack</figcaption>
+          </figure>
+          <figure class="look">
+            <img src="" alt="Clean crewneck fit" />
+            <figcaption>Clean crewneck fit</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events / Pop-Ups -->
+    <section id="events" class="section">
+      <div class="container">
+        <h2>Events / Pop-Ups</h2>
+        <div class="event-bar">
+          <div>
+            <strong>farting event tuesday.</strong>
+            <div><small>We’ll post dates here when they’re locked.</small></div>
+          </div>
+          <a class="btn secondary" href="#">Follow for updates</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 HNGRS • All rights reserved
+    </footer>
+  </main>
+      © 2025 HNGRS • All rights reserved
+    </footer>
+  </main>
+
+  
+</body>
+</html>
